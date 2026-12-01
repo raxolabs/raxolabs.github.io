@@ -71,6 +71,8 @@ footer .wrap { padding-top: 32px; padding-bottom: 32px; font-family: var(--f-mon
 .anim .chemin { fill: none; stroke: #C9CEC9; stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; }
 .anim .pop { font-family: var(--f-mono); font-size: 12px; fill: var(--orange); font-weight: 500; }
 .anim .ligne-carnet rect { fill: transparent; transition: fill .4s; }
+.encart { margin: 0; align-self: flex-start; max-width: 760px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 14px 18px; border: 1px solid var(--accent); border-left-width: 4px; border-radius: 6px; background: rgba(255, 122, 26, .08); color: #D2D4D8; font-size: 15px; line-height: 1.5; }
+.encart b { font-family: var(--f-mono); font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
 .anim .ligne-carnet.flash rect { fill: #FBE3D3; transition: none; }
 </style>
 </head>
@@ -119,6 +121,7 @@ footer .wrap { padding-top: 32px; padding-bottom: 32px; font-family: var(--f-mon
       <h2>Vos comptes-rendus de chantier, lus à votre place.</h2>
       <p class="txt">Les PV arrivent dans votre Gmail, sont repérés et rangés par chantier, puis lus par l'IA sur votre lot. Les autres mails restent où ils sont. Chaque matin à 7 h, un seul récapitulatif.</p>
     </div>
+    <p class="encart"><b>Animation de principe</b> Elle montre l'idée générale, pas le détail. Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
     <div class="anim" data-scene="mail">
       <div class="scene">
         <svg viewBox="0 0 1000 400" role="img" aria-label="Les mails arrivent dans Gmail. Ceux qui contiennent un PV sont étiquetés, rangés par chantier dans Google Drive, lus par l'IA, puis regroupés dans un récapitulatif envoyé à 7 h. Les autres mails restent dans la boîte, les cas douteux passent par une validation en un clic.">
@@ -255,61 +258,62 @@ footer .wrap { padding-top: 32px; padding-bottom: 32px; font-family: var(--f-mon
   <div class="wrap">
     <div class="tete">
       <p class="eyebrow">03 · CHIFFRAGE</p>
-      <h2>Du comptage au devis, ligne par ligne.</h2>
-      <p class="txt">Chaque repère du pré-chiffrage reçoit son prix, depuis votre barème et les tarifs de vos fournisseurs : quantité × prix, plus la pose. Quand un prix manque, il vous est demandé. Le devis ou la DPGF remplie ne part qu'après votre validation.</p>
+      <h2>La demande de prix à l'usine, puis le devis.</h2>
+      <p class="txt">À partir du pré-chiffrage, la liste pour l'usine est préparée dans le format qu'elle attend. Vous la relisez, elle part. Quand l'usine renvoie ses prix, ils sont lus et rattachés à chaque repère, les écarts avec la demande sont signalés, puis la marge et la pose sont ajoutées. Le devis ne part qu'avec votre accord.</p>
     </div>
+    <p class="encart"><b>Animation de principe</b> Elle montre l'idée générale, pas le détail. Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
     <div class="anim" data-scene="chiffrage">
       <div class="scene">
-        <svg viewBox="0 0 1000 400" role="img" aria-label="Les repères issus du comptage reçoivent un prix depuis le barème et les tarifs fournisseurs, sont calculés, contrôlés, puis regroupés dans un devis validé par l'entreprise. Les prix manquants sont demandés en un clic.">
+        <svg viewBox="0 0 1000 400" role="img" aria-label="La liste issue du pré-chiffrage est mise au format de l'usine et envoyée après relecture. L'usine renvoie ses prix, qui sont lus et rattachés à chaque repère. Les écarts avec la demande sont signalés. La marge et la pose sont ajoutées et le devis part après accord.">
           <rect width="1000" height="400" fill="url(#wf-grille)"/>
-          <path class="chemin" d="M95 210H870M290 210V300H385V210"/>
+          <path class="chemin" d="M95 210H870M660 210V125H770V210"/>
           <g class="flux"></g>
           <g class="poste" data-x="95" data-y="210" transform="translate(95 210)">
             <rect class="fond" x="-48" y="-48" width="96" height="96" rx="12"/>
             <g class="ico"><rect x="-20" y="-16" width="40" height="32" rx="2"/><path d="M-20-6h40M-20 4h40M-6-16v32"/></g>
-            <text class="lbl" y="72" text-anchor="middle">Comptage</text>
+            <text class="lbl" y="72" text-anchor="middle">Pré-chiffrage</text>
             <text class="sous" y="89" text-anchor="middle">repères et quantités</text>
           </g>
-          <g class="poste" data-x="290" data-y="210" transform="translate(290 210)">
+          <g class="poste" data-x="280" data-y="210" transform="translate(280 210)">
             <rect class="fond" x="-48" y="-48" width="96" height="96" rx="12"/>
-            <g class="ico"><path d="M-20-6 -6-20h22v22L2 16z"/><circle cx="8" cy="-12" r="2.5"/></g>
-            <text x="-3" y="7" text-anchor="middle" class="mono" fill="#E8641B" style="font-size:13px;font-weight:500">€</text>
-            <text class="lbl" y="-76" text-anchor="middle">Tarifs</text>
-            <text class="sous" y="-60" text-anchor="middle">barème + fournisseurs</text>
+            <g class="ico"><path d="M-14-20h20l8 8v32h-28z"/><path d="M6-20v8h8M-8-2h14M-8 5h14M-8 12h9"/></g>
+            <circle cx="20" cy="-20" r="12" fill="#2F8A5B"/><path d="M14-20l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text class="lbl" y="72" text-anchor="middle">Demande de prix</text>
+            <text class="sous" y="89" text-anchor="middle">au format de l'usine, relue</text>
           </g>
-          <g class="poste" data-x="480" data-y="210" transform="translate(480 210)">
+          <g class="poste" data-x="470" data-y="210" transform="translate(470 210)">
             <rect class="fond" x="-48" y="-48" width="96" height="96" rx="12"/>
-            <g class="ico"><rect x="-16" y="-20" width="32" height="40" rx="3"/><path d="M-10-13h20v8h-20z"/><path d="M-9 4h0M0 4h0M9 4h0M-9 12h0M0 12h0M9 12h0" stroke-width="3.2"/></g>
-            <text class="lbl" y="72" text-anchor="middle">Calcul</text>
-            <text class="sous" y="89" text-anchor="middle">quantité × prix + pose</text>
+            <g class="ico"><path d="M-22 18V-2l12-8v8l12-8v8l12-8V-20h8v38z"/><path d="M-14 8h5M-2 8h5M10 8h5"/></g>
+            <text class="lbl" y="72" text-anchor="middle">L'usine</text>
+            <text class="sous" y="89" text-anchor="middle">renvoie ses prix</text>
           </g>
-          <g class="poste" data-x="670" data-y="210" transform="translate(670 210)">
+          <g class="poste" data-x="660" data-y="210" transform="translate(660 210)">
             <rect class="fond" x="-48" y="-48" width="96" height="96" rx="12"/>
-            <g class="ico"><circle cx="-3" cy="-3" r="13"/><path d="M7 7l11 11"/><path d="M-9-3l4 4 8-8" stroke="#E8641B"/></g>
-            <text class="lbl" y="72" text-anchor="middle">Contrôle</text>
-            <text class="sous" y="89" text-anchor="middle">écarts et oublis signalés</text>
+            <g class="ico"><path d="M-14-20h20l8 8v32h-28z"/><path d="M-9-6h18M-9 2h18M-9 10h12" stroke="#C9CEC9"/></g>
+            <rect x="-11" y="-1" width="22" height="6" rx="1" fill="#E8641B" opacity=".75"/>
+            <text class="lbl" y="72" text-anchor="middle">Lecture des prix</text>
+            <text class="sous" y="89" text-anchor="middle">rattachés à chaque repère</text>
           </g>
           <g class="poste" data-x="870" data-y="210" transform="translate(870 210)">
             <rect class="fond" x="-48" y="-48" width="96" height="96" rx="12"/>
             <g class="ico"><path d="M-14-20h20l8 8v32h-28z"/><path d="M6-20v8h8M-8 12h16"/></g>
             <text x="0" y="6" text-anchor="middle" class="mono" fill="#E8641B" style="font-size:13px;font-weight:500">€</text>
-            <circle cx="22" cy="-22" r="12" fill="#2F8A5B"/><path d="M16-22l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <text class="lbl" y="72" text-anchor="middle">Devis / DPGF</text>
-            <text class="sous" y="89" text-anchor="middle">envoyé après votre accord</text>
+            <text class="lbl" y="72" text-anchor="middle">Devis</text>
+            <text class="sous" y="89" text-anchor="middle">marge + pose, après accord</text>
           </g>
-          <g transform="translate(337 352)">
-            <rect x="-66" y="-26" width="132" height="52" rx="10" fill="#fff" stroke="#C9CEC9" stroke-width="1.5"/>
-            <g class="ico" transform="translate(-42 0)"><rect x="-9" y="-15" width="18" height="30" rx="3"/><path d="M-3 10h6"/></g>
-            <text x="-22" y="-3" class="lbl" style="font-size:13px">Prix manquant ?</text>
-            <text x="-22" y="13" class="sous" style="font-size:11px">saisi en 1 clic</text>
+          <g transform="translate(715 66)">
+            <rect x="-66" y="-30" width="132" height="60" rx="10" fill="#fff" stroke="#C9CEC9" stroke-width="1.5"/>
+            <g class="ico" transform="translate(-42 0)"><rect x="-9" y="-16" width="18" height="32" rx="3"/><path d="M-3 11h6"/></g>
+            <text x="-22" y="-4" class="lbl" style="font-size:13px">Un écart ?</text>
+            <text x="-22" y="13" class="sous" style="font-size:11px">signalé, vous tranchez</text>
           </g>
           <g class="pops"></g>
           <use class="envoi" href="#wf-envoi" opacity="0"/>
         </svg>
         <div class="compteurs">
-          <div><b data-n="reperes">0</b><span>lignes à chiffrer</span></div>
-          <div class="ign"><b data-n="manque">0</b><span>prix demandés</span></div>
-          <div class="rec"><b data-n="total">0 €</b><span>total HT calculé</span></div>
+          <div><b data-n="reperes">0</b><span>lignes demandées à l'usine</span></div>
+          <div class="ign"><b data-n="ecart">0</b><span>écarts signalés</span></div>
+          <div class="rec"><b data-n="total">0 €</b><span>total HT du devis</span></div>
         </div>
       </div>
     </div>
@@ -324,6 +328,7 @@ footer .wrap { padding-top: 32px; padding-bottom: 32px; font-family: var(--f-mon
       <h2>Vos blocs AutoCAD deviennent le carnet de menuiseries.</h2>
       <p class="txt">Les blocs de menuiserie de vos plans sont lus (type, dimensions, niveau), regroupés par repère, et le carnet se remplit tout seul. Le mobilier et les sanitaires sont ignorés. Export Excel ou PDF, prêt pour la commande.</p>
     </div>
+    <p class="encart"><b>Animation de principe</b> Elle montre l'idée générale, pas le détail. Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
     <div class="anim" data-scene="autocad">
       <div class="scene">
         <svg viewBox="0 0 1000 400" role="img" aria-label="Les blocs des plans AutoCAD sont lus, les blocs hors menuiserie sont ignorés, les menuiseries sont regroupées par repère et viennent remplir le carnet de menuiseries, exporté en Excel ou PDF.">
@@ -390,6 +395,7 @@ footer .wrap { padding-top: 32px; padding-bottom: 32px; font-family: var(--f-mon
       <h2>La date limite trouvée, le planning posé à rebours.</h2>
       <p class="txt">Quand un appel d'offres arrive, l'IA lit le règlement de consultation et en sort la date limite de remise. Les étapes sont posées à rebours (décision, visite, questions, chiffrage, mémoire) et arrivent dans votre agenda, avec un rappel avant chacune.</p>
     </div>
+    <p class="encart"><b>Animation de principe</b> Elle montre l'idée générale, pas le détail. Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
     <div class="anim" data-scene="retroplanning">
       <div class="scene">
         <svg viewBox="0 0 1000 400" role="img" aria-label="Un appel d'offres arrive par mail. L'IA lit le règlement de consultation et trouve la date limite. Les étapes sont posées à rebours depuis cette date, puis envoyées dans l'agenda avec un rappel chacune.">
@@ -605,31 +611,28 @@ footer .wrap { padding-top: 32px; padding-bottom: 32px; font-family: var(--f-mon
     }));
   }
 
-  /* 03 · Chiffrage */
+  /* 03 · Chiffrage : demande de prix à l'usine, réponse lue, devis */
   {
-    const seq = []; for (let i = 0; i < 28; i++) seq.push(i % 9 === 4 ? "manque" : "ligne");
-    const C = {
-      ligne: [[20, 210], [95, 210], [290, 210], [480, 210], [670, 210], [870, 210]],
-      manque: [[20, 210], [95, 210], [290, 210], [290, 300], [385, 300], [385, 210], [480, 210], [670, 210], [870, 210]]
-    };
+    const seq = []; for (let i = 0; i < 28; i++) seq.push(i % 9 === 4 ? "ecart" : "ligne");
+    const base = [[20, 210], [95, 210], [280, 210], [470, 210], [660, 210]];
+    const C = { ligne: [...base, [870, 210]], ecart: [...base, [660, 125], [770, 125], [770, 210], [870, 210]] };
     const prix = [1240, 860, 2310, 1580, 640, 3120, 980, 1760, 1430, 720];
     scenes.push(scene(document.querySelector('[data-scene="chiffrage"]'), {
       seq, intervalle: .42,
       jeton: () => "#wf-ligne",
       chemin: type => C[type],
-      lent: j => j.type === "manque" && j.d > 280 && j.d < 520 ? .55 : 1,
+      lent: j => (j.type === "ecart" && j.d > 650 && j.d < 900 ? .55 : 1),
       format: { total: euros },
       passe(j, k, api) {
-        if (k === 0) api.ajoute("reperes");
-        if (k === 1) {
-          if (j.type === "manque") api.ajoute("manque");
-          const b = el("circle", { cx: 13, cy: -7, r: 5, fill: j.type === "manque" ? "#9AA3AB" : "#E8641B" }, j.el);
-          j.badge = b;
+        if (k === 1) api.ajoute("reperes");
+        if (k === 2) j.badge = el("circle", { cx: 13, cy: -7, r: 5, fill: j.type === "ecart" ? "#9AA3AB" : "#E8641B" }, j.el);
+        if (k === 3) {
+          if (j.type === "ecart") api.ajoute("ecart");
+          else { const p = prix[j.i % prix.length]; api.ajoute("total", p); api.pop(660, 150, "+" + euros(p)); }
         }
-        if (k === 2) {
-          j.badge?.setAttribute("fill", "#E8641B");
-          const p = prix[j.i % prix.length]; api.ajoute("total", p); api.pop(480, 150, "+" + euros(p));
-        }
+      },
+      arrivee(j, api) {
+        if (j.type === "ecart") { const p = prix[j.i % prix.length]; api.ajoute("total", p); }
       },
       finale: { duree: 1.6, pause: 1.6, jouer: envoi(870, 210) }
     }));
