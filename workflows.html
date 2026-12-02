@@ -339,62 +339,58 @@ ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex
   <div class="wrap">
     <div class="tete">
       <p class="eyebrow">04 · AUTOCAD → CARNET DE MENUISERIES</p>
-      <h2>Vos blocs AutoCAD deviennent le carnet de menuiseries.</h2>
-      <p class="txt">Les blocs de menuiserie de vos plans sont lus (type, dimensions, niveau), regroupés par repère, et le carnet se remplit tout seul. Le mobilier et les sanitaires sont ignorés. Export Excel ou PDF, prêt pour la commande.</p>
+      <h2>La liste des fenêtres devient le carnet de menuiseries.</h2>
+      <p class="txt">Vous donnez la liste des fenêtres du chantier : repère, type, largeur, seuil ou appui. Les cotes de chaque ouverture sont calculées, les fenêtres sont regroupées en une fiche par détail de seuil ou d'appui, avec les dessins à poser. Les incohérences sont signalées avant l'envoi.</p>
     </div>
     <p class="encart"><b>Animation de principe</b> Elle montre l'idée générale, pas le détail. Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
     <div class="anim" data-scene="autocad">
       <div class="scene">
-        <svg viewBox="0 0 1000 400" role="img" aria-label="Les blocs des plans AutoCAD sont lus, les blocs hors menuiserie sont ignorés, les menuiseries sont regroupées par repère et viennent remplir le carnet de menuiseries, exporté en Excel ou PDF.">
+        <svg viewBox="0 0 1000 400" role="img" aria-label="La liste des fenêtres du chantier est lue, les cotes sont calculées, chaque fenêtre rejoint la fiche de son détail de seuil ou d'appui. Les lignes incohérentes sont mises de côté pour vérification. Le carnet est prêt à vérifier.">
           <rect width="1000" height="400" fill="url(#wf-grille)"/>
           <path class="chemin" d="M95 210H560M280 210V330M560 156V304"/>
           <g class="flux"></g>
           <g class="poste" data-x="95" data-y="210" transform="translate(95 210)">
             <rect class="fond" x="-48" y="-48" width="96" height="96" rx="12"/>
-            <g class="ico"><rect x="-20" y="-16" width="40" height="32" rx="2"/><path d="M-20 0h12M6-16v10M6 6v10M2 0h18"/></g>
-            <text x="0" y="-25" text-anchor="middle" class="mono" fill="#6B7682" style="font-size:10px">DWG</text>
-            <text class="lbl" y="72" text-anchor="middle">Vos plans</text>
-            <text class="sous" y="89" text-anchor="middle">tous les niveaux</text>
+            <g class="ico"><rect x="-18" y="-22" width="36" height="44" rx="3"/><path d="M-10-10h20M-10-2h20M-10 6h20M-10 14h12"/></g>
+            <text class="lbl" y="72" text-anchor="middle">Liste des fenêtres</text>
+            <text class="sous" y="89" text-anchor="middle">repère · type · seuil</text>
           </g>
           <g class="poste" data-x="280" data-y="210" transform="translate(280 210)">
             <rect class="fond" x="-48" y="-48" width="96" height="96" rx="12"/>
-            <g class="ico"><rect x="-16" y="-18" width="16" height="20"/><path d="M-8-18v20M-16-8h16"/><circle cx="8" cy="8" r="9"/><path d="M14 14l7 7"/></g>
-            <text class="lbl" y="-76" text-anchor="middle">Lecture des blocs</text>
-            <text class="sous" y="-60" text-anchor="middle">type · L × H · niveau</text>
+            <g class="ico"><rect x="-18" y="-22" width="36" height="44" rx="3"/><rect x="-12" y="-16" width="24" height="9" rx="1"/><path d="M-10 3h4M-1 3h4M8 3h2M-10 12h4M-1 12h4M8 12h2" stroke-width="2.6"/></g>
+            <text class="lbl" y="-76" text-anchor="middle">Calcul des cotes</text>
+            <text class="sous" y="-60" text-anchor="middle">L1 · H1 · L2 · H2</text>
           </g>
           <g class="poste" data-x="460" data-y="210" transform="translate(460 210)">
             <rect class="fond" x="-48" y="-48" width="96" height="96" rx="12"/>
             <g class="ico"><rect x="-20" y="-18" width="12" height="14"/><rect x="-20" y="4" width="12" height="14"/><path d="M-8-11h8v22h-8M0 0h8"/><rect x="8" y="-7" width="12" height="14"/></g>
-            <text class="lbl" y="72" text-anchor="middle">Par repère</text>
-            <text class="sous" y="89" text-anchor="middle">même type, mêmes cotes</text>
+            <text class="lbl" y="72" text-anchor="middle">Par détail</text>
+            <text class="sous" y="89" text-anchor="middle">une fiche par seuil ou appui</text>
           </g>
           <g transform="translate(280 345)">
-            <path d="M-34-4h68l-6 26h-56z" fill="#fff" stroke="#9AA3AB" stroke-width="1.6" stroke-linejoin="round"/>
-            <text x="0" y="14" class="mono" text-anchor="middle" fill="#6B7682">ignoré</text>
-            <text x="0" y="40" class="sous" text-anchor="middle">mobilier, sanitaires, cotes</text>
+            <path d="M-34-4h68l-6 26h-56z" fill="#FFF4E5" stroke="#E8641B" stroke-width="1.6" stroke-linejoin="round"/>
+            <text x="0" y="14" class="mono" text-anchor="middle" fill="#E8641B">à vérifier</text>
+            <text x="0" y="40" class="sous" text-anchor="middle">même repère, deux largeurs</text>
           </g>
           <!-- le carnet -->
           <g>
             <rect x="590" y="56" width="380" height="270" rx="10" fill="#fff" stroke="#C9CEC9" stroke-width="1.5"/>
             <text x="610" y="84" class="lbl">Carnet de menuiseries</text>
-            <text x="610" y="116" class="mono" fill="#6B7682" style="font-size:11px">REPÈRE</text>
-            <text x="680" y="116" class="mono" fill="#6B7682" style="font-size:11px">TYPE</text>
-            <text x="815" y="116" class="mono" fill="#6B7682" style="font-size:11px">L × H</text>
-            <text x="950" y="116" class="mono" fill="#6B7682" style="font-size:11px" text-anchor="end">QTÉ</text>
+            <text x="610" y="116" class="mono" fill="#6B7682" style="font-size:11px">DÉTAIL</text>
+            <text x="680" y="116" class="mono" fill="#6B7682" style="font-size:11px">FICHE</text>
+            <text x="950" y="116" class="mono" fill="#6B7682" style="font-size:11px" text-anchor="end">LIGNES</text>
             <path d="M604 126H956" stroke="#C9CEC9" stroke-width="1.2"/>
             <g class="carnet"></g>
           </g>
           <g class="export" opacity="0">
-            <rect x="760" y="342" width="90" height="30" rx="6" fill="#2F8A5B"/>
-            <text x="805" y="362" class="mono" text-anchor="middle" fill="#fff">Excel ↓</text>
-            <rect x="862" y="342" width="90" height="30" rx="6" fill="#E8641B"/>
-            <text x="907" y="362" class="mono" text-anchor="middle" fill="#fff">PDF ↓</text>
+            <rect x="770" y="342" width="182" height="30" rx="6" fill="#2F8A5B"/>
+            <text x="861" y="362" class="mono" text-anchor="middle" fill="#fff">Carnet prêt ✓</text>
           </g>
         </svg>
         <div class="compteurs">
-          <div><b data-n="lus">0</b><span>blocs lus sur les plans</span></div>
-          <div class="ign"><b data-n="ign">0</b><span>hors menuiserie</span></div>
-          <div class="rec"><b data-n="carnet">0</b><span>menuiseries au carnet</span></div>
+          <div><b data-n="lus">0</b><span>fenêtres lues dans la liste</span></div>
+          <div class="ign"><b data-n="ign">0</b><span>points à vérifier</span></div>
+          <div class="rec"><b data-n="carnet">0</b><span>fiches préparées</span></div>
         </div>
       </div>
     </div>
@@ -495,7 +491,7 @@ ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex
       <tr><td>Rétro-planning des appels d'offres</td><td>à partir de 999 €</td></tr>
       <tr><td>Pré-chiffrage</td><td>à partir de 999 €</td></tr>
       <tr><td>Chiffrage complet<small>Nécessite votre grille de prix</small></td><td>sur devis</td></tr>
-      <tr><td>AutoCAD, carnet de menuiseries<small>Sur devis après étude de vos plans</small></td><td>à partir de 999 €</td></tr>
+      <tr><td>AutoCAD, carnet de menuiseries<small>Démo disponible, outil en cours de mise au point : prix fixé après étude de vos plans</small></td><td>sur devis</td></tr>
     </table>
     <ul class="regles">
       <li>Chaque outil a une version de base. Les options se chiffrent à côté, selon votre besoin.</li>
@@ -703,48 +699,48 @@ ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex
     }));
   }
 
-  /* 04 · AutoCAD → carnet de menuiseries */
+  /* 04 · AutoCAD → carnet de menuiseries : chaque ligne de la liste rejoint la fiche de son détail. */
   {
     const root = document.querySelector('[data-scene="autocad"]');
     const LIGNES = [
-      ["F01", "Fenêtre 2 vantaux", "120 × 135", 16],
-      ["F02", "Fenêtre 1 vantail", "60 × 75", 7],
-      ["PF01", "Porte-fenêtre", "220 × 215", 11],
-      ["PF02", "Porte-fenêtre", "140 × 215", 8],
-      ["CH01", "Châssis fixe", "80 × 60", 4],
-      ["P01", "Porte d'entrée", "100 × 220", 3]
+      ["S01A", "Porte-fenêtre battante", 3],
+      ["S01B", "Porte-fenêtre coulissante", 2],
+      ["S02B", "Porte-fenêtre coulissante", 4],
+      ["S04", "Porte-fenêtre coulissante", 3],
+      ["A1", "Fenêtre battante", 5],
+      ["SP1", "Porte d'entrée", 1]
     ];
     const Y = r => 152 + r * 30;
     const carnet = root.querySelector(".carnet");
-    const lignes = LIGNES.map(([rep, type, dim], r) => {
+    const lignes = LIGNES.map(([code, type], r) => {
       const g = el("g", { class: "ligne-carnet" }, carnet);
       el("rect", { x: 598, y: Y(r) - 19, width: 364, height: 28, rx: 4 }, g);
-      el("text", { x: 610, y: Y(r), class: "mono", fill: "#1C2A3A" }, g).textContent = rep;
+      el("text", { x: 610, y: Y(r), class: "mono", fill: "#1C2A3A" }, g).textContent = code;
       el("text", { x: 680, y: Y(r), class: "sous", style: "font-size:12px;fill:#1C2A3A" }, g).textContent = type;
-      el("text", { x: 815, y: Y(r), class: "mono", fill: "#1C2A3A" }, g).textContent = dim;
       const q = el("text", { x: 950, y: Y(r), class: "mono", "text-anchor": "end", fill: "#9AA3AB", style: "font-weight:500" }, g);
       if (r < LIGNES.length - 1) el("path", { d: `M604 ${Y(r) + 10}H956`, stroke: "#EEF0ED", "stroke-width": 1 }, g);
       el("path", { d: `M560 ${Y(r) - 4}H590`, class: "chemin" }, root.querySelector("svg .flux").parentNode.insertBefore(el("g"), root.querySelector("svg .flux")));
       return { g, q, n: 0 };
     });
-    // Séquence : chaque menuiserie une fois, plus des blocs hors menuiserie, mélangés (toujours le même ordre).
+    // Séquence : chaque fenêtre de la liste une fois, plus quelques lignes incohérentes (toujours le même ordre).
     const seq = [];
-    LIGNES.forEach((l, r) => { for (let k = 0; k < l[3]; k++) seq.push(r); });
-    for (let k = 0; k < 13; k++) seq.push("autre");
-    const hasard = graine(7);
+    LIGNES.forEach((l, r) => { for (let k = 0; k < l[2]; k++) seq.push(r); });
+    for (let k = 0; k < 2; k++) seq.push("autre");
+    const hasard = graine(11);
     for (let i = seq.length - 1; i > 0; i--) { const j = Math.floor(hasard() * (i + 1)); [seq[i], seq[j]] = [seq[j], seq[i]]; }
     const debut = [[20, 210], [95, 210], [280, 210]];
     const exp = root.querySelector(".export");
     const majLigne = l => { l.q.textContent = l.n; l.q.setAttribute("fill", l.n ? "#1C2A3A" : "#9AA3AB"); };
     scenes.push(scene(root, {
-      seq, intervalle: .2, vitesse: 190,
-      jeton: type => type === "autre" ? "#wf-autre" : "#wf-bloc",
+      seq, intervalle: .45, vitesse: 170,
+      jeton: type => type === "autre" ? "#wf-autre" : "#wf-ligne",
       chemin: type => type === "autre" ? [...debut, [280, 335]] : [...debut, [460, 210], [560, 210], [560, Y(type) - 4], [598, Y(type) - 4]],
       reset() { lignes.forEach(l => { l.n = 0; majLigne(l); }); exp.setAttribute("opacity", 0); },
       passe(j, k, api) { if (k === 0) api.ajoute("lus"); },
       arrivee(j, api) {
         if (j.type === "autre") { api.ajoute("ign"); return; }
-        const l = lignes[j.type]; l.n++; majLigne(l); api.ajoute("carnet");
+        const l = lignes[j.type]; l.n++; majLigne(l);
+        if (l.n === 1) api.ajoute("carnet");
         if (api.S.rendu) { l.g.classList.remove("flash"); void l.g.getBBox(); l.g.classList.add("flash"); setTimeout(() => l.g.classList.remove("flash"), 60); }
       },
       finale: { duree: .8, pause: 2.6, statique: 1, jouer: k => exp.setAttribute("opacity", k) }
