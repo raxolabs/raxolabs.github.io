@@ -87,6 +87,15 @@ footer .wrap { padding-top: 32px; padding-bottom: 32px; font-family: var(--f-mon
 .tarifs td:last-child { text-align: right; font-family: var(--f-mono); font-size: 15px; color: var(--accent); white-space: nowrap; padding-left: 16px; }
 .tarifs small { display: block; color: var(--gris); font-size: 14px; margin-top: 2px; }
 ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex-direction: column; gap: 8px; color: var(--doux); font-size: 16px; line-height: 1.5; }
+
+/* Lisibilité : une phrase par ligne, points clés en avant */
+.encart { display: block; }
+.encart b { display: inline-block; margin-bottom: 6px; }
+p.txt, p.chapo, .essai .note { line-height: 1.7; }
+strong.cle { color: var(--texte); font-weight: 600; }
+.anim strong.cle { color: inherit; }
+.option { display: block; margin-top: 12px; padding: 10px 14px; border-left: 4px solid var(--accent); background: rgba(255, 122, 26, .10); border-radius: 4px; color: var(--texte); font-size: 15px; }
+.option b { display: block; font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
 </style>
 </head>
 <body>
@@ -124,8 +133,8 @@ ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex
 <section class="wrap hero">
   <p class="eyebrow ac">LES WORKFLOWS · SPÉCIALITÉ BTP · MENUISERIE</p>
   <h1>Chaque outil, en quelques secondes.</h1>
-  <p class="chapo">Ce que fait chaque automatisation, du document reçu au résultat dans votre boîte mail. Vous gardez la main : les cas douteux vous sont toujours soumis.</p>
-  <p class="encart"><b>Démos et animations</b> Ce sont des versions de base, construites sans connaître votre façon de travailler, pour montrer ce qu'on sait faire. L'outil installé chez vous est fait sur mesure, à partir de vos documents, de vos règles et de vos habitudes.</p>
+  <p class="chapo">Ce que fait chaque automatisation, du document reçu au résultat dans votre boîte mail.<br><strong class="cle">Vous gardez la main</strong> : les cas douteux vous sont toujours soumis.</p>
+  <p class="encart"><b>Démos et animations</b><br>Ce sont des <strong class="cle">versions de base</strong>, construites sans connaître votre façon de travailler, pour montrer ce qu'on sait faire.<br>L'outil installé chez vous est <strong class="cle">fait sur mesure</strong>, à partir de vos documents, de vos règles et de vos habitudes.</p>
 </section>
 
 <!-- 01 · SUIVI DES PV SUR GMAIL -->
@@ -134,9 +143,9 @@ ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex
     <div class="tete">
       <p class="eyebrow">01 · SUIVI DES PV, VERSION GMAIL</p>
       <h2>Vos comptes-rendus de chantier, lus à votre place.</h2>
-      <p class="txt">Les PV arrivent dans votre Gmail, sont repérés et rangés par chantier, puis lus par l'IA sur votre lot. Les autres mails restent où ils sont. Chaque matin à 7 h, un seul récapitulatif.</p>
+      <p class="txt">Les PV arrivent dans votre Gmail, sont repérés et rangés par chantier, puis lus par l'IA sur votre lot.<br>Les autres mails restent où ils sont.<br><strong class="cle">Chaque matin à 7 h, un seul récapitulatif.</strong></p>
     </div>
-    <p class="encart"><b>Animation de principe</b> Elle montre l'idée générale, pas le détail. Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
+    <p class="encart"><b>Animation de principe</b><br>Elle montre l'idée générale, pas le détail.<br>Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
     <div class="anim" data-scene="mail">
       <div class="scene">
         <svg viewBox="0 0 1000 400" role="img" aria-label="Les mails arrivent dans Gmail. Ceux qui contiennent un PV sont étiquetés, rangés par chantier dans Google Drive, lus par l'IA, puis regroupés dans un récapitulatif envoyé à 7 h. Les autres mails restent dans la boîte, les cas douteux passent par une validation en un clic.">
@@ -205,7 +214,7 @@ ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex
     <div class="tete">
       <p class="eyebrow">02 · PRÉ-CHIFFRAGE</p>
       <h2>Le DCE déposé, les menuiseries comptées.</h2>
-      <p class="txt">Vous déposez le dossier tel que reçu : un zip, les fichiers en vrac ou un lien Dropbox / WeTransfer. L'outil garde ce qui concerne les menuiseries extérieures, compte les menuiseries sur les plans étage par étage et les rattache aux repères du CCTP et de la DPGF. Le rapport arrive par mail, avec les points à confirmer.</p>
+      <p class="txt">Vous déposez le dossier tel que reçu : un zip, les fichiers en vrac ou un lien Dropbox / WeTransfer.<br>L'outil garde ce qui concerne les menuiseries extérieures, compte les menuiseries sur les plans étage par étage et les rattache aux repères du CCTP et de la DPGF.<br><strong class="cle">Le rapport arrive par mail, avec les points à confirmer.</strong></p>
     </div>
     <div class="anim" data-scene="prechiffrage">
       <div class="scene">
@@ -274,9 +283,9 @@ ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex
     <div class="tete">
       <p class="eyebrow">03 · CHIFFRAGE</p>
       <h2>La demande de prix à l'usine, puis le devis.</h2>
-      <p class="txt">À partir du pré-chiffrage, la liste pour l'usine est préparée dans le format qu'elle attend. Vous la relisez, elle part. Quand l'usine renvoie ses prix, ils sont lus et rattachés à chaque repère, les écarts avec la demande sont signalés, puis la marge et la pose sont ajoutées. Le devis ne part qu'avec votre accord.</p>
+      <p class="txt">À partir du pré-chiffrage, la liste pour l'usine est préparée dans le format qu'elle attend.<br>Vous la relisez, elle part.<br>Quand l'usine renvoie ses prix, ils sont lus et rattachés à chaque repère, les écarts avec la demande sont signalés, puis la marge et la pose sont ajoutées.<br><strong class="cle">Le devis ne part qu'avec votre accord.</strong></p>
     </div>
-    <p class="encart"><b>Animation de principe</b> Elle montre l'idée générale, pas le détail. Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
+    <p class="encart"><b>Animation de principe</b><br>Elle montre l'idée générale, pas le détail.<br>Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
     <div class="anim" data-scene="chiffrage">
       <div class="scene">
         <svg viewBox="0 0 1000 400" role="img" aria-label="La liste issue du pré-chiffrage est mise au format de l'usine et envoyée après relecture. L'usine renvoie ses prix, qui sont lus et rattachés à chaque repère. Les écarts avec la demande sont signalés. La marge et la pose sont ajoutées et le devis part après accord.">
@@ -341,9 +350,9 @@ ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex
     <div class="tete">
       <p class="eyebrow">04 · AUTOCAD → CARNET DE MENUISERIES</p>
       <h2>La liste des fenêtres devient le carnet de menuiseries.</h2>
-      <p class="txt">Vous donnez la liste des fenêtres du chantier : repère, type, largeur, seuil ou appui. Les cotes de chaque ouverture sont calculées, les fenêtres sont regroupées en une fiche par détail de seuil ou d'appui, avec les dessins à poser. Les incohérences sont signalées avant l'envoi.</p>
+      <p class="txt">Vous donnez la liste des fenêtres du chantier : repère, type, largeur, seuil ou appui.<br>Les cotes de chaque ouverture sont calculées, les fenêtres sont regroupées en une fiche par détail de seuil ou d'appui, avec les dessins à poser.<br><strong class="cle">Les incohérences sont signalées avant l'envoi.</strong></p>
     </div>
-    <p class="encart"><b>Animation de principe</b> Elle montre l'idée générale, pas le détail. Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
+    <p class="encart"><b>Animation de principe</b><br>Elle montre l'idée générale, pas le détail.<br>Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
     <div class="anim" data-scene="autocad">
       <div class="scene">
         <svg viewBox="0 0 1000 400" role="img" aria-label="La liste des fenêtres du chantier est lue, les cotes sont calculées, chaque fenêtre rejoint la fiche de son détail de seuil ou d'appui. Les lignes incohérentes sont mises de côté pour vérification. Le carnet est prêt à vérifier.">
@@ -400,13 +409,13 @@ ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex
       <p class="eyebrow ac">À ESSAYER EN DIRECT · 2 MINUTES</p>
       <h3>Testez le carnet de menuiseries pré-rempli.</h3>
       <ol>
-        <li>Ouvrez la démo avec le bouton ci-dessous. Rien à installer.</li>
-        <li>La liste des menuiseries d'un chantier d'exemple est déjà remplie (18 lignes : repère, type, largeur, seuil ou appui, niveau). Cliquez sur <b>Préparer le carnet</b> en bas de page.</li>
+        <li>Ouvrez la démo avec le bouton ci-dessous.<br>Rien à installer.</li>
+        <li>La liste des menuiseries d'un chantier d'exemple est déjà remplie (18 lignes : repère, type, largeur, seuil ou appui, niveau).<br>Cliquez sur <b>Préparer le carnet</b> en bas de page.</li>
         <li>Le carnet s'affiche : une fiche par détail de seuil ou d'appui, avec les dessins à poser et le tableau des cotes (L1, H1, L2, H2) déjà calculé.</li>
         <li>Pour voir les contrôles, revenez au formulaire et changez une largeur, par exemple <code>2100</code> en <code>2150</code> sur une seule ligne PF01 : l'outil signale qu'un même repère a deux largeurs.</li>
       </ol>
       <a class="btn plein" href="https://n8n-jatw.srv2231146.hstgr.cloud/form/geraci-carnet" target="_blank" rel="noopener">Ouvrir la démo</a>
-      <p class="note">Démo de test : les dessins sont une bibliothèque d'exemple et les règles de cotes viennent de carnets réels. Dans la version installée chez vous, l'outil utilise votre propre bibliothèque de blocs et vos règles. La pose automatique des blocs dans AutoCAD est une option à l'étude.</p>
+      <p class="note">Démo de test : les dessins sont une bibliothèque d'exemple et les règles de cotes viennent de carnets réels.<br>Dans la version installée chez vous, l'outil utilise votre propre bibliothèque de blocs et vos règles.<br><span class="option"><b>Option à l'étude</b> La pose automatique des blocs dans AutoCAD.</span></p>
     </div>
   </div>
 </section>
@@ -417,9 +426,9 @@ ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex
     <div class="tete">
       <p class="eyebrow">05 · RÉTRO-PLANNING DES APPELS D'OFFRES</p>
       <h2>La date limite trouvée, le planning posé à rebours.</h2>
-      <p class="txt">Quand un appel d'offres arrive dans votre Dropbox, l'IA lit le règlement de consultation et en sort la date limite de remise. Vous pouvez aussi ajouter vous-même une échéance en un message. Les étapes sont posées à rebours (décision, visite, questions, chiffrage, mémoire) et arrivent dans votre agenda, avec un rappel avant chacune.</p>
+      <p class="txt">Quand un appel d'offres arrive dans votre Dropbox, l'IA lit le règlement de consultation et en sort la date limite de remise.<br>Vous pouvez aussi ajouter vous-même une échéance en un message.<br>Les étapes sont posées à rebours (décision, visite, questions, chiffrage, mémoire) et arrivent dans votre agenda, <strong class="cle">avec un rappel avant chacune</strong>.</p>
     </div>
-    <p class="encart"><b>Animation de principe</b> Elle montre l'idée générale, pas le détail. Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
+    <p class="encart"><b>Animation de principe</b><br>Elle montre l'idée générale, pas le détail.<br>Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
     <div class="anim" data-scene="retroplanning">
       <div class="scene">
         <svg viewBox="0 0 1000 400" role="img" aria-label="Un appel d'offres est déposé dans la Dropbox. L'IA lit le règlement de consultation et trouve la date limite. Les étapes sont posées à rebours depuis cette date, puis envoyées dans l'agenda avec un rappel chacune.">
@@ -468,13 +477,13 @@ ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex
       <p class="eyebrow ac">À ESSAYER EN DIRECT · 5 MINUTES</p>
       <h3>Testez le rétro-planning, sur téléphone ou ordinateur.</h3>
       <ol>
-        <li>Ouvrez la démo avec le bouton ci-dessous. Rien à installer.</li>
-        <li>Dans la case en haut, écrivez : <code>Nouvel AO Collège Exemple, remise le 18/12 à 12h</code>. Toutes les pièces et leurs dates sont calculées à rebours. Cliquez sur <b>Créer</b>.</li>
-        <li>Écrivez ensuite comme vous parleriez : <code>DPGF envoyée</code> ou <code>devis pas reçu, je relance jeudi</code>. L'outil comprend, confirme en nommant la pièce, et propose <b>Annuler</b>.</li>
+        <li>Ouvrez la démo avec le bouton ci-dessous.<br>Rien à installer.</li>
+        <li>Dans la case en haut, écrivez : <code>Nouvel AO Collège Exemple, remise le 18/12 à 12h</code>.<br>Toutes les pièces et leurs dates sont calculées à rebours.<br>Cliquez sur <b>Créer</b>.</li>
+        <li>Écrivez ensuite comme vous parleriez : <code>DPGF envoyée</code> ou <code>devis pas reçu, je relance jeudi</code>.<br>L'outil comprend, confirme en nommant la pièce, et propose <b>Annuler</b>.</li>
         <li><b>Voir ma liste</b> : la liste du jour, à cocher, telle qu'elle arrive chaque matin sur le téléphone.</li>
       </ol>
       <a class="btn plein" href="https://n8n-jatw.srv2231146.hstgr.cloud/webhook/retro-planning?t=q89J93fqeQX9TmSg" target="_blank" rel="noopener">Ouvrir la démo</a>
-      <p class="note">Démo de test : les pièces (go / no go, visite, devis, fiches, DPGF, mémoire, relecture) et les délais sont des exemples. Dans la version installée chez vous, tout suit votre façon de travailler, y compris la manière de recevoir le rappel du matin (téléphone, Teams, mail).</p>
+      <p class="note">Démo de test : les pièces (go / no go, visite, devis, fiches, DPGF, mémoire, relecture) et les délais sont des exemples.<br>Dans la version installée chez vous, <strong class="cle">tout suit votre façon de travailler</strong>, y compris la manière de recevoir le rappel du matin (téléphone, Teams, mail).</p>
     </div>
   </div>
 </section>
@@ -495,9 +504,9 @@ ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex
       <tr><td>AutoCAD, carnet de menuiseries<small>Démo disponible, outil en cours de mise au point : prix fixé après étude de vos plans</small></td><td>sur devis</td></tr>
     </table>
     <ul class="regles">
-      <li>Chaque outil a une version de base. Les options se chiffrent à côté, selon votre besoin.</li>
+      <li>Chaque outil a une version de base.<br>Les options se chiffrent à côté, selon votre besoin.</li>
       <li>Hébergement, IA et maintenance sont comptés à part, et toujours affichés séparément.</li>
-      <li>Paiement possible en 3 ou 4 fois. Remise si plusieurs outils sont pris ensemble.</li>
+      <li>Paiement possible en 3 ou 4 fois.<br>Remise si plusieurs outils sont pris ensemble.</li>
       <li>Le prix exact se fixe une fois le besoin précisé, avec quelques questions sur votre façon de travailler.</li>
       <li>Micro-entreprise : TVA non applicable.</li>
     </ul>
