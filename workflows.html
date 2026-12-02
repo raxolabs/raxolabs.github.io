@@ -96,6 +96,47 @@ strong.cle { color: var(--texte); font-weight: 600; }
 .anim strong.cle { color: inherit; }
 .option { display: block; margin-top: 12px; padding: 10px 14px; border-left: 4px solid var(--accent); background: rgba(255, 122, 26, .10); border-radius: 4px; color: var(--texte); font-size: 15px; }
 .option b { display: block; font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+
+/* Finition : hero en deux colonnes, sommaire, réactions au survol, entrée du hero */
+header.haut { position: sticky; top: 0; z-index: 10; background: rgba(16,17,19,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+header.haut .wrap { padding-top: 16px; padding-bottom: 16px; }
+nav a { position: relative; padding: 12px 0; transition: color .2s; }
+nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1.5px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+nav a:hover { color: var(--texte); }
+nav a:hover::after { transform: scaleX(1); }
+section[id] { scroll-margin-top: 72px; }
+.eyebrow { letter-spacing: 0.02em; }
+.hero { padding-top: 72px; padding-bottom: 96px; }
+.hero-g { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: end; }
+.hero-txt { display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; }
+.note-hero { margin: 0; max-width: 560px; font-size: 15px; line-height: 1.6; color: var(--gris); padding-top: 20px; border-top: 1px solid var(--trait); }
+.sommaire { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--trait); }
+.sommaire li { border-bottom: 1px solid var(--trait); }
+.sommaire a { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: baseline; padding: 18px 4px; text-decoration: none; min-height: 44px; transition: background .2s, padding .2s; }
+.sommaire a:hover { background: var(--fond-2); padding-left: 12px; }
+.sommaire .n { font-family: var(--f-mono); font-size: 13px; color: var(--gris); }
+.sommaire .t { font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+.sommaire small { display: block; font-weight: 400; font-size: 14px; color: var(--gris); margin-top: 2px; letter-spacing: 0; }
+.sommaire .p { font-family: var(--f-mono); font-size: 14px; color: var(--accent); white-space: nowrap; }
+.btn { transition: transform .15s ease, filter .15s ease; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn:active { transform: translateY(0) scale(.98); }
+.tarifs tr { transition: background .2s; }
+.tarifs tr:hover { background: var(--fond-2); }
+@keyframes monte { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero-txt > *, .sommaire li { animation: monte .7s cubic-bezier(.2,.7,.2,1) both; }
+.hero-txt > :nth-child(2) { animation-delay: .06s; } .hero-txt > :nth-child(3) { animation-delay: .12s; } .hero-txt > :nth-child(4) { animation-delay: .18s; }
+.sommaire li:nth-child(1) { animation-delay: .2s; } .sommaire li:nth-child(2) { animation-delay: .26s; } .sommaire li:nth-child(3) { animation-delay: .32s; } .sommaire li:nth-child(4) { animation-delay: .38s; } .sommaire li:nth-child(5) { animation-delay: .44s; }
+@media (max-width: 900px) {
+  .hero-g { grid-template-columns: 1fr; gap: 40px; }
+  .hero { padding-top: 40px; padding-bottom: 64px; }
+  header.haut nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-txt > *, .sommaire li { animation: none; }
+  .btn, .sommaire a, nav a::after { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -131,21 +172,32 @@ strong.cle { color: var(--texte); font-weight: 600; }
 
 <main>
 <section class="wrap hero">
-  <p class="eyebrow ac">LES WORKFLOWS · SPÉCIALITÉ BTP · MENUISERIE</p>
-  <h1>Chaque outil, en quelques secondes.</h1>
-  <p class="chapo">Ce que fait chaque automatisation, du document reçu au résultat dans votre boîte mail.<br><strong class="cle">Vous gardez la main</strong> : les cas douteux vous sont toujours soumis.</p>
-  <p class="encart"><b>Démos et animations</b><br>Ce sont des <strong class="cle">versions de base</strong>, construites sans connaître votre façon de travailler, pour montrer ce qu'on sait faire.<br>L'outil installé chez vous est <strong class="cle">fait sur mesure</strong>, à partir de vos documents, de vos règles et de vos habitudes.<br>Un détail ne colle pas à votre métier ? <strong class="cle">Dites-le-moi</strong> : vos corrections servent justement à construire la vraie version.</p>
+  <div class="hero-g">
+    <div class="hero-txt">
+      <p class="eyebrow ac">Menuiserie extérieure · BTP</p>
+      <h1>Cinq outils qui font la paperasse du lot menuiserie à votre place.</h1>
+      <p class="chapo">PV de chantier, dossiers d'appel d'offres, demandes de prix, carnets, échéances.<br><strong class="cle">Vous gardez la main</strong> : les cas douteux vous sont toujours soumis.</p>
+      <p class="note-hero">Les animations montrent le principe, pas le détail. L'outil installé chez vous est fait sur mesure, à partir de vos documents et de vos habitudes. Un détail ne colle pas à votre métier ? Dites-le-moi : vos corrections servent à construire la vraie version.</p>
+    </div>
+    <ol class="sommaire" aria-label="Les cinq outils">
+      <li><a href="#mail"><span class="n">01</span><span class="t">Suivi des PV<small>Gmail, récap à 7 h</small></span><span class="p">dès 1 999 €</span></a></li>
+      <li><a href="#prechiffrage"><span class="n">02</span><span class="t">Pré-chiffrage<small>le DCE compté, rapport par mail</small></span><span class="p">dès 999 €</span></a></li>
+      <li><a href="#chiffrage"><span class="n">03</span><span class="t">Chiffrage<small>demande de prix, puis devis</small></span><span class="p">sur devis</span></a></li>
+      <li><a href="#autocad"><span class="n">04</span><span class="t">Carnet de menuiseries<small>démo à essayer</small></span><span class="p">sur devis</span></a></li>
+      <li><a href="#retroplanning"><span class="n">05</span><span class="t">Rétro-planning des AO<small>démo à essayer</small></span><span class="p">dès 999 €</span></a></li>
+    </ol>
+  </div>
 </section>
+
 
 <!-- 01 · SUIVI DES PV SUR GMAIL -->
 <section id="mail" class="bloc alt">
   <div class="wrap">
     <div class="tete">
-      <p class="eyebrow">01 · SUIVI DES PV, VERSION GMAIL</p>
+      <p class="eyebrow">01 — Suivi des PV, version Gmail</p>
       <h2>Vos comptes-rendus de chantier, lus à votre place.</h2>
       <p class="txt">Les PV arrivent dans votre Gmail, sont repérés et rangés par chantier, puis lus par l'IA sur votre lot.<br>Les autres mails restent où ils sont.<br><strong class="cle">Chaque matin à 7 h, un seul récapitulatif.</strong></p>
     </div>
-    <p class="encart"><b>Animation de principe</b><br>Elle montre l'idée générale, pas le détail.<br>Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
     <div class="anim" data-scene="mail">
       <div class="scene">
         <svg viewBox="0 0 1000 400" role="img" aria-label="Les mails arrivent dans Gmail. Ceux qui contiennent un PV sont étiquetés, rangés par chantier dans Google Drive, lus par l'IA, puis regroupés dans un récapitulatif envoyé à 7 h. Les autres mails restent dans la boîte, les cas douteux passent par une validation en un clic.">
@@ -212,7 +264,7 @@ strong.cle { color: var(--texte); font-weight: 600; }
 <section id="prechiffrage" class="bloc">
   <div class="wrap">
     <div class="tete">
-      <p class="eyebrow">02 · PRÉ-CHIFFRAGE</p>
+      <p class="eyebrow">02 — Pré-chiffrage</p>
       <h2>Le DCE déposé, les menuiseries comptées.</h2>
       <p class="txt">Vous déposez le dossier tel que reçu : un zip, les fichiers en vrac ou un lien Dropbox / WeTransfer.<br>L'outil garde ce qui concerne les menuiseries extérieures, compte les menuiseries sur les plans étage par étage et les rattache aux repères du CCTP et de la DPGF.<br><strong class="cle">Le rapport arrive par mail, avec les points à confirmer.</strong></p>
     </div>
@@ -281,11 +333,10 @@ strong.cle { color: var(--texte); font-weight: 600; }
 <section id="chiffrage" class="bloc alt">
   <div class="wrap">
     <div class="tete">
-      <p class="eyebrow">03 · CHIFFRAGE</p>
+      <p class="eyebrow">03 — Chiffrage</p>
       <h2>La demande de prix à l'usine, puis le devis.</h2>
       <p class="txt">À partir du pré-chiffrage, la liste pour l'usine est préparée dans le format qu'elle attend.<br>Vous la relisez, elle part.<br>Quand l'usine renvoie ses prix, ils sont lus et rattachés à chaque repère, les écarts avec la demande sont signalés, puis la marge et la pose sont ajoutées.<br><strong class="cle">Le devis ne part qu'avec votre accord.</strong></p>
     </div>
-    <p class="encart"><b>Animation de principe</b><br>Elle montre l'idée générale, pas le détail.<br>Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
     <div class="anim" data-scene="chiffrage">
       <div class="scene">
         <svg viewBox="0 0 1000 400" role="img" aria-label="La liste issue du pré-chiffrage est mise au format de l'usine et envoyée après relecture. L'usine renvoie ses prix, qui sont lus et rattachés à chaque repère. Les écarts avec la demande sont signalés. La marge et la pose sont ajoutées et le devis part après accord.">
@@ -348,11 +399,10 @@ strong.cle { color: var(--texte); font-weight: 600; }
 <section id="autocad" class="bloc">
   <div class="wrap">
     <div class="tete">
-      <p class="eyebrow">04 · AUTOCAD → CARNET DE MENUISERIES</p>
+      <p class="eyebrow">04 — AutoCAD → carnet de menuiseries</p>
       <h2>La liste des fenêtres devient le carnet de menuiseries.</h2>
       <p class="txt">Vous donnez la liste des fenêtres du chantier : repère, type, largeur, seuil ou appui.<br>Les cotes de chaque ouverture sont calculées, les fenêtres sont regroupées en une fiche par détail de seuil ou d'appui, avec les dessins à poser.<br><strong class="cle">Les incohérences sont signalées avant l'envoi.</strong></p>
     </div>
-    <p class="encart"><b>Animation de principe</b><br>Elle montre l'idée générale, pas le détail.<br>Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
     <div class="anim" data-scene="autocad">
       <div class="scene">
         <svg viewBox="0 0 1000 400" role="img" aria-label="La liste des fenêtres du chantier est lue, les cotes sont calculées, chaque fenêtre rejoint la fiche de son détail de seuil ou d'appui. Les lignes incohérentes sont mises de côté pour vérification. Le carnet est prêt à vérifier.">
@@ -406,7 +456,7 @@ strong.cle { color: var(--texte); font-weight: 600; }
     </div>
 
     <div class="essai" id="essayer-carnet">
-      <p class="eyebrow ac">À ESSAYER EN DIRECT · 2 MINUTES</p>
+      <p class="eyebrow ac">À essayer en direct · 2 minutes</p>
       <h3>Testez le carnet de menuiseries pré-rempli.</h3>
       <ol>
         <li>Ouvrez la démo avec le bouton ci-dessous.<br>Rien à installer.</li>
@@ -424,11 +474,10 @@ strong.cle { color: var(--texte); font-weight: 600; }
 <section id="retroplanning" class="bloc alt">
   <div class="wrap">
     <div class="tete">
-      <p class="eyebrow">05 · RÉTRO-PLANNING DES APPELS D'OFFRES</p>
+      <p class="eyebrow">05 — Rétro-planning des appels d'offres</p>
       <h2>La date limite trouvée, le planning posé à rebours.</h2>
       <p class="txt">Quand un appel d'offres arrive dans votre Dropbox, l'IA lit le règlement de consultation et en sort la date limite de remise.<br>Vous pouvez aussi ajouter vous-même une échéance en un message.<br>Les étapes sont posées à rebours (décision, visite, questions, chiffrage, mémoire) et arrivent dans votre agenda, <strong class="cle">avec un rappel avant chacune</strong>.</p>
     </div>
-    <p class="encart"><b>Animation de principe</b><br>Elle montre l'idée générale, pas le détail.<br>Chaque système est unique : il est construit autour de votre façon de travailler et de vos méthodes.</p>
     <div class="anim" data-scene="retroplanning">
       <div class="scene">
         <svg viewBox="0 0 1000 400" role="img" aria-label="Un appel d'offres est déposé dans la Dropbox. L'IA lit le règlement de consultation et trouve la date limite. Les étapes sont posées à rebours depuis cette date, puis envoyées dans l'agenda avec un rappel chacune.">
@@ -474,7 +523,7 @@ strong.cle { color: var(--texte); font-weight: 600; }
     </div>
 
     <div class="essai" id="essayer">
-      <p class="eyebrow ac">À ESSAYER EN DIRECT · 5 MINUTES</p>
+      <p class="eyebrow ac">À essayer en direct · 5 minutes</p>
       <h3>Testez le rétro-planning, sur téléphone ou ordinateur.</h3>
       <ol>
         <li>Ouvrez la démo avec le bouton ci-dessous.<br>Rien à installer.</li>
@@ -492,7 +541,7 @@ strong.cle { color: var(--texte); font-weight: 600; }
 <section id="tarifs" class="bloc">
   <div class="wrap">
     <div class="tete">
-      <p class="eyebrow">TARIFS · MISE EN PLACE</p>
+      <p class="eyebrow">Tarifs de mise en place</p>
       <h2>Un prix de base par outil, puis les options dont vous avez besoin.</h2>
     </div>
     <table class="tarifs">
