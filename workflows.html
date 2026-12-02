@@ -137,52 +137,6 @@ h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; }
   .hero-txt > *, .sommaire li { animation: none; }
   .btn, .sommaire a, nav a::after { transition: none; }
 }
-.questions { max-width: 760px; display: flex; flex-direction: column; gap: 16px; padding-top: 8px; }
-.questions h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-.questions ol { margin: 0; padding: 0; list-style: none; counter-reset: q; border-top: 1px solid var(--trait); }
-.questions li { counter-increment: q; display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--trait); font-size: 17px; line-height: 1.5; color: var(--doux); }
-.questions li::before { content: counter(q, decimal-leading-zero); font-family: var(--f-mono); font-size: 13px; color: var(--accent); padding-top: 4px; }
-
-/* Questions à cocher et tableau « qui veut quoi » */
-.questions .note { margin: 0; font-size: 15px; color: var(--gris); }
-.q { margin: 0; padding: 18px 0; border: 0; border-bottom: 1px solid var(--trait); display: flex; flex-direction: column; gap: 12px; }
-.q:first-of-type { border-top: 1px solid var(--trait); }
-.q legend { padding: 0; float: left; width: 100%; font-size: 17px; font-weight: 600; color: var(--texte); display: flex; gap: 12px; }
-.q legend + * { clear: both; }
-.q .num { font-family: var(--f-mono); font-size: 13px; color: var(--accent); padding-top: 3px; min-width: 24px; }
-.opts { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 36px; }
-.opt { position: relative; cursor: pointer; }
-.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.opt span { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid var(--trait); border-radius: 999px; font-size: 15px; color: var(--doux); transition: border-color .15s, background .15s, color .15s; }
-.opt:hover span { border-color: var(--gris); color: var(--texte); }
-.opt input:checked + span { border-color: var(--accent); background: rgba(255,122,26,.14); color: var(--texte); }
-.opt input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
-input.libre, .ordre input, .qui-t input[type=text] { font: inherit; font-size: 15px; color: var(--texte); background: var(--fond); border: 1px solid var(--trait); border-radius: 6px; padding: 10px 12px; min-height: 44px; }
-input.libre { margin-left: 36px; max-width: 560px; }
-input.libre:focus, .ordre input:focus, .qui-t input:focus { outline: none; border-color: var(--accent); }
-.qui { width: 100%; overflow-x: auto; }
-.qui-t { border-collapse: collapse; min-width: 640px; width: 100%; max-width: 900px; font-size: 14px; }
-.qui-t th { font-family: var(--f-mono); font-weight: 500; font-size: 13px; color: var(--gris); text-align: center; padding: 8px 6px; border-bottom: 1px solid var(--trait); }
-.qui-t th:first-child { text-align: left; }
-.qui-t td { padding: 6px; border-bottom: 1px solid var(--trait); text-align: center; }
-.qui-t td:first-child { width: 180px; }
-.qui-t input[type=text] { width: 100%; }
-.qui-t input[type=checkbox], .q input[type=checkbox] { accent-color: var(--accent); }
-.qui-t input[type=checkbox] { width: 22px; height: 22px; cursor: pointer; }
-.ordre { display: flex; flex-direction: column; gap: 8px; max-width: 760px; font-size: 16px; color: var(--doux); }
-.envoi-r { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn.vide { background: none; color: var(--texte); border: 1px solid var(--trait); cursor: pointer; font-family: inherit; }
-.note-envoi { margin: 0; min-height: 1.5em; font-size: 14px; color: var(--gris); }
-@media (max-width: 600px) { .opts { padding-left: 0; } input.libre { margin-left: 0; } .q legend { font-size: 16px; } }
-@media (max-width: 700px) {
-  .qui-t { min-width: 0; }
-  .qui-t thead { display: none; }
-  .qui-t tr { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 12px 0; border-bottom: 1px solid var(--trait); }
-  .qui-t td { border: 0; padding: 0; }
-  .qui-t td:first-child { width: 100%; margin-bottom: 4px; }
-  .qui-t td[data-o] { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
-  .qui-t td[data-o]::after { content: attr(data-o); font-size: 14px; color: var(--doux); order: 2; }
-}
 </style>
 </head>
 <body>
@@ -580,43 +534,6 @@ input.libre:focus, .ordre input:focus, .qui-t input:focus { outline: none; borde
       <a class="btn plein" href="https://n8n-jatw.srv2231146.hstgr.cloud/webhook/retro-planning?t=q89J93fqeQX9TmSg" target="_blank" rel="noopener">Ouvrir la démo</a>
       <p class="note">Démo de test : les pièces (go / no go, visite, devis, fiches, DPGF, mémoire, relecture) et les délais sont des exemples.<br>Dans la version installée chez vous, <strong class="cle">tout suit votre façon de travailler</strong>, y compris la manière de recevoir le rappel du matin (téléphone, Teams, mail).</p>
     </div>
-
-    <form class="questions" id="questions" onsubmit="return false">
-      <p class="eyebrow ac">À voir ensemble pendant la réunion</p>
-      <h3>Six questions pour régler le rétro-planning chez vous.</h3>
-      <p class="note">Cochez ce qui correspond, ou écrivez en deux mots. Les réponses restent sur cet appareil et partent avec le bouton en bas de page.</p>
-        <fieldset class="q" data-q="1">
-          <legend><span class="num">01</span>Comment suivez-vous les dates limites des AO aujourd'hui ?</legend>
-          <div class="opts"><label class="opt"><input type="checkbox" name="q1" value="Agenda"><span>Agenda</span></label><label class="opt"><input type="checkbox" name="q1" value="Tableau Excel"><span>Tableau Excel</span></label><label class="opt"><input type="checkbox" name="q1" value="Papier / tableau blanc"><span>Papier / tableau blanc</span></label><label class="opt"><input type="checkbox" name="q1" value="De tête"><span>De tête</span></label></div>
-          <input class="libre" type="text" name="q1-libre" placeholder="Déjà raté un AO ? Autre façon de faire ?" aria-label="Précision, question 1">
-        </fieldset>
-        <fieldset class="q" data-q="2">
-          <legend><span class="num">02</span>Quelles étapes avant la remise ?</legend>
-          <div class="opts"><label class="opt"><input type="checkbox" name="q2" value="Go / no go"><span>Go / no go</span></label><label class="opt"><input type="checkbox" name="q2" value="Visite"><span>Visite</span></label><label class="opt"><input type="checkbox" name="q2" value="Questions à l'acheteur"><span>Questions à l'acheteur</span></label><label class="opt"><input type="checkbox" name="q2" value="Devis fournisseurs"><span>Devis fournisseurs</span></label><label class="opt"><input type="checkbox" name="q2" value="Chiffrage / DPGF"><span>Chiffrage / DPGF</span></label><label class="opt"><input type="checkbox" name="q2" value="Mémoire technique"><span>Mémoire technique</span></label><label class="opt"><input type="checkbox" name="q2" value="Relecture"><span>Relecture</span></label></div>
-          <input class="libre" type="text" name="q2-libre" placeholder="Combien de jours avant ? (ex. visite J-14)" aria-label="Précision, question 2">
-        </fieldset>
-        <fieldset class="q" data-q="3">
-          <legend><span class="num">03</span>Quelles pièces prépare-t-on pour un AO ?</legend>
-          <div class="opts"><label class="opt"><input type="checkbox" name="q3" value="DPGF"><span>DPGF</span></label><label class="opt"><input type="checkbox" name="q3" value="Devis"><span>Devis</span></label><label class="opt"><input type="checkbox" name="q3" value="Fiches techniques"><span>Fiches techniques</span></label><label class="opt"><input type="checkbox" name="q3" value="Mémoire technique"><span>Mémoire technique</span></label><label class="opt"><input type="checkbox" name="q3" value="Planning"><span>Planning</span></label></div>
-          <input class="libre" type="text" name="q3-libre" placeholder="Combien de temps pour chacune ?" aria-label="Précision, question 3">
-        </fieldset>
-        <fieldset class="q" data-q="4">
-          <legend><span class="num">04</span>Sur quoi recevoir les rappels ?</legend>
-          <div class="opts"><label class="opt"><input type="checkbox" name="q4" value="Téléphone"><span>Téléphone</span></label><label class="opt"><input type="checkbox" name="q4" value="Teams"><span>Teams</span></label><label class="opt"><input type="checkbox" name="q4" value="Mail"><span>Mail</span></label><label class="opt"><input type="checkbox" name="q4" value="Google Agenda"><span>Google Agenda</span></label><label class="opt"><input type="checkbox" name="q4" value="Outlook"><span>Outlook</span></label></div>
-          <input class="libre" type="text" name="q4-libre" placeholder="Qui doit les recevoir ?" aria-label="Précision, question 4">
-        </fieldset>
-        <fieldset class="q" data-q="5">
-          <legend><span class="num">05</span>Les AO arrivent-ils tous dans le même dossier Dropbox ?</legend>
-          <div class="opts"><label class="opt"><input type="radio" name="q5" value="Oui, le même dossier"><span>Oui, le même dossier</span></label><label class="opt"><input type="radio" name="q5" value="Non, plusieurs dossiers"><span>Non, plusieurs dossiers</span></label><label class="opt"><input type="radio" name="q5" value="Ça dépend"><span>Ça dépend</span></label></div>
-          <input class="libre" type="text" name="q5-libre" placeholder="Précision" aria-label="Précision, question 5">
-        </fieldset>
-        <fieldset class="q" data-q="6">
-          <legend><span class="num">06</span>Un point chaque semaine sur les AO en cours et les retards ?</legend>
-          <div class="opts"><label class="opt"><input type="radio" name="q6" value="Oui"><span>Oui</span></label><label class="opt"><input type="radio" name="q6" value="Non"><span>Non</span></label><label class="opt"><input type="radio" name="q6" value="À voir"><span>À voir</span></label></div>
-          <input class="libre" type="text" name="q6-libre" placeholder="Quel jour, pour qui ?" aria-label="Précision, question 6">
-        </fieldset>
-    </form>
-
   </div>
 </section>
 
@@ -647,20 +564,8 @@ input.libre:focus, .ordre input:focus, .qui-t input:focus { outline: none; borde
 
 <section class="bloc">
   <div class="wrap">
-    <div class="tete">
-      <p class="eyebrow ac">Après la réunion</p>
-      <h2>Quels outils intéressent qui, et dans quel ordre&nbsp;?</h2>
-      <p class="txt">Un prénom par ligne, une case par outil qui l'intéresse.<br>Je reviens ensuite vers chacun pour adapter l'outil à sa façon de travailler.</p>
-    </div>
-    <div class="qui">
-      <table class="qui-t"><thead><tr><th scope="col">Qui</th><th scope="col">Suivi des PV</th><th scope="col">Pré-chiffrage</th><th scope="col">Chiffrage</th><th scope="col">Carnet</th><th scope="col">Rétro-planning</th></tr></thead><tbody><tr><td><input type="text" form="questions" name="p0-nom" placeholder="Prénom" aria-label="Prénom, personne 1"></td><td data-o="Suivi des PV"><input type="checkbox" form="questions" name="p0-Suivi des PV" aria-label="Suivi des PV, personne 1"></td><td data-o="Pré-chiffrage"><input type="checkbox" form="questions" name="p0-Pré-chiffrage" aria-label="Pré-chiffrage, personne 1"></td><td data-o="Chiffrage"><input type="checkbox" form="questions" name="p0-Chiffrage" aria-label="Chiffrage, personne 1"></td><td data-o="Carnet"><input type="checkbox" form="questions" name="p0-Carnet" aria-label="Carnet, personne 1"></td><td data-o="Rétro-planning"><input type="checkbox" form="questions" name="p0-Rétro-planning" aria-label="Rétro-planning, personne 1"></td></tr><tr><td><input type="text" form="questions" name="p1-nom" placeholder="Prénom" aria-label="Prénom, personne 2"></td><td data-o="Suivi des PV"><input type="checkbox" form="questions" name="p1-Suivi des PV" aria-label="Suivi des PV, personne 2"></td><td data-o="Pré-chiffrage"><input type="checkbox" form="questions" name="p1-Pré-chiffrage" aria-label="Pré-chiffrage, personne 2"></td><td data-o="Chiffrage"><input type="checkbox" form="questions" name="p1-Chiffrage" aria-label="Chiffrage, personne 2"></td><td data-o="Carnet"><input type="checkbox" form="questions" name="p1-Carnet" aria-label="Carnet, personne 2"></td><td data-o="Rétro-planning"><input type="checkbox" form="questions" name="p1-Rétro-planning" aria-label="Rétro-planning, personne 2"></td></tr><tr><td><input type="text" form="questions" name="p2-nom" placeholder="Prénom" aria-label="Prénom, personne 3"></td><td data-o="Suivi des PV"><input type="checkbox" form="questions" name="p2-Suivi des PV" aria-label="Suivi des PV, personne 3"></td><td data-o="Pré-chiffrage"><input type="checkbox" form="questions" name="p2-Pré-chiffrage" aria-label="Pré-chiffrage, personne 3"></td><td data-o="Chiffrage"><input type="checkbox" form="questions" name="p2-Chiffrage" aria-label="Chiffrage, personne 3"></td><td data-o="Carnet"><input type="checkbox" form="questions" name="p2-Carnet" aria-label="Carnet, personne 3"></td><td data-o="Rétro-planning"><input type="checkbox" form="questions" name="p2-Rétro-planning" aria-label="Rétro-planning, personne 3"></td></tr><tr><td><input type="text" form="questions" name="p3-nom" placeholder="Prénom" aria-label="Prénom, personne 4"></td><td data-o="Suivi des PV"><input type="checkbox" form="questions" name="p3-Suivi des PV" aria-label="Suivi des PV, personne 4"></td><td data-o="Pré-chiffrage"><input type="checkbox" form="questions" name="p3-Pré-chiffrage" aria-label="Pré-chiffrage, personne 4"></td><td data-o="Chiffrage"><input type="checkbox" form="questions" name="p3-Chiffrage" aria-label="Chiffrage, personne 4"></td><td data-o="Carnet"><input type="checkbox" form="questions" name="p3-Carnet" aria-label="Carnet, personne 4"></td><td data-o="Rétro-planning"><input type="checkbox" form="questions" name="p3-Rétro-planning" aria-label="Rétro-planning, personne 4"></td></tr><tr><td><input type="text" form="questions" name="p4-nom" placeholder="Prénom" aria-label="Prénom, personne 5"></td><td data-o="Suivi des PV"><input type="checkbox" form="questions" name="p4-Suivi des PV" aria-label="Suivi des PV, personne 5"></td><td data-o="Pré-chiffrage"><input type="checkbox" form="questions" name="p4-Pré-chiffrage" aria-label="Pré-chiffrage, personne 5"></td><td data-o="Chiffrage"><input type="checkbox" form="questions" name="p4-Chiffrage" aria-label="Chiffrage, personne 5"></td><td data-o="Carnet"><input type="checkbox" form="questions" name="p4-Carnet" aria-label="Carnet, personne 5"></td><td data-o="Rétro-planning"><input type="checkbox" form="questions" name="p4-Rétro-planning" aria-label="Rétro-planning, personne 5"></td></tr><tr><td><input type="text" form="questions" name="p5-nom" placeholder="Prénom" aria-label="Prénom, personne 6"></td><td data-o="Suivi des PV"><input type="checkbox" form="questions" name="p5-Suivi des PV" aria-label="Suivi des PV, personne 6"></td><td data-o="Pré-chiffrage"><input type="checkbox" form="questions" name="p5-Pré-chiffrage" aria-label="Pré-chiffrage, personne 6"></td><td data-o="Chiffrage"><input type="checkbox" form="questions" name="p5-Chiffrage" aria-label="Chiffrage, personne 6"></td><td data-o="Carnet"><input type="checkbox" form="questions" name="p5-Carnet" aria-label="Carnet, personne 6"></td><td data-o="Rétro-planning"><input type="checkbox" form="questions" name="p5-Rétro-planning" aria-label="Rétro-planning, personne 6"></td></tr></tbody></table>
-    </div>
-    <label class="ordre">Dans quel ordre ? <input type="text" form="questions" name="ordre" placeholder="ex. rétro-planning d'abord, puis pré-chiffrage"></label>
-    <div class="envoi-r">
-      <a class="btn plein" id="envoyer" href="mailto:raxolabs@gmail.com">Envoyer les réponses à raxolabs@gmail.com</a>
-      <button type="button" class="btn vide" id="copier">Copier les réponses</button>
-    </div>
-    <p class="note-envoi" id="etat" aria-live="polite"></p>
+    <h2>Un de ces outils vous ferait gagner du temps&nbsp;?</h2>
+    <a class="btn plein" href="mailto:raxolabs@gmail.com">raxolabs@gmail.com</a>
   </div>
 </section>
 </main>
@@ -987,50 +892,6 @@ input.libre:focus, .ordre input:focus, .qui-t input:focus { outline: none; borde
     requestAnimationFrame(boucle);
   }
   requestAnimationFrame(boucle);
-})();
-</script>
-
-<script>
-/* Réponses aux questions : gardées sur l'appareil, envoyées par mail ou copiées. */
-(() => {
-  const f = document.getElementById("questions"); if (!f) return;
-  const CLE = "raxolabs-reponses-v1";
-  const champs = () => [...document.querySelectorAll('#questions input, input[form="questions"]')];
-  try { const d = JSON.parse(localStorage.getItem(CLE) || "{}");
-    champs().forEach(c => { const k = c.name + (c.type === "radio" || c.type === "checkbox" ? "=" + c.value : "");
-      if (k in d) { if (c.type === "checkbox" || c.type === "radio") c.checked = d[k]; else c.value = d[k]; } });
-  } catch (e) {}
-  const garder = () => { try { const d = {};
-      champs().forEach(c => { if (c.type === "checkbox" || c.type === "radio") d[c.name + "=" + c.value] = c.checked; else d[c.name] = c.value; });
-      localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) {} };
-  document.addEventListener("input", e => { if (e.target.closest("#questions") || e.target.getAttribute("form") === "questions") { garder(); maj(); } });
-  function texte() {
-    const L = ["RÉTRO-PLANNING"];
-    f.querySelectorAll(".q").forEach(q => {
-      const n = q.dataset.q, titre = q.querySelector("legend").textContent.replace(/^0\d/, "").trim();
-      const coches = [...q.querySelectorAll(".opt input:checked")].map(i => i.value);
-      const libre = q.querySelector(".libre").value.trim();
-      L.push(n + ". " + titre); L.push("   " + ([coches.join(", "), libre].filter(Boolean).join(" — ") || "(pas de réponse)"));
-    });
-    L.push("", "QUI VEUT QUOI");
-    let personne = false;
-    for (let k = 0; k < 6; k++) {
-      const nom = document.querySelector(`[name="p${k}-nom"]`).value.trim();
-      const outils = [...document.querySelectorAll(`input[type=checkbox][name^="p${k}-"]:checked`)].map(i => i.name.slice(i.name.indexOf("-") + 1));
-      if (nom || outils.length) { personne = true; L.push("- " + (nom || "?") + " : " + (outils.join(", ") || "rien coché")); }
-    }
-    if (!personne) L.push("(personne de noté)");
-    const ordre = document.querySelector('[name="ordre"]').value.trim();
-    if (ordre) L.push("", "Ordre : " + ordre);
-    return L.join("\n");
-  }
-  const lien = document.getElementById("envoyer"), etat = document.getElementById("etat");
-  function maj() { lien.href = "mailto:raxolabs@gmail.com?subject=" + encodeURIComponent("Réunion : réponses sur les outils Raxolabs") + "&body=" + encodeURIComponent(texte()); }
-  maj();
-  document.getElementById("copier").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(texte()); etat.textContent = "Réponses copiées : collez-les dans un mail ou un SMS."; }
-    catch (e) { etat.textContent = "Copie impossible sur cet appareil : utilisez le bouton Envoyer."; }
-  });
 })();
 </script>
 </body>
