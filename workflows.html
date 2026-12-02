@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raxolabs · Les workflows en animation</title>
-<meta name="description" content="Ce que fait chaque workflow Raxolabs, en quelques secondes : suivi des PV sur Gmail, pré-chiffrage, chiffrage, carnet de menuiseries depuis AutoCAD, rétro-planning des appels d'offres.">
+<meta name="description" content="Ce que fait chaque workflow Raxolabs, en quelques secondes : suivi des PV sur Gmail, pré-chiffrage, chiffrage, carnet de menuiseries depuis AutoCAD, rétro-planning des appels d'offres, avec une démo à essayer et les tarifs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -74,6 +74,19 @@ footer .wrap { padding-top: 32px; padding-bottom: 32px; font-family: var(--f-mon
 .encart { margin: 0; align-self: flex-start; max-width: 760px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 14px 18px; border: 1px solid var(--accent); border-left-width: 4px; border-radius: 6px; background: rgba(255, 122, 26, .08); color: #D2D4D8; font-size: 15px; line-height: 1.5; }
 .encart b { font-family: var(--f-mono); font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
 .anim .ligne-carnet.flash rect { fill: #FBE3D3; transition: none; }
+
+/* Démo à essayer et tarifs */
+.essai { max-width: 760px; display: flex; flex-direction: column; gap: 16px; padding: 28px; border: 1px solid var(--trait); border-radius: 10px; background: var(--carte); }
+.essai h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.essai ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.5; color: var(--doux); }
+.essai ol b, .essai code { color: var(--texte); }
+.essai code { font-family: var(--f-mono); font-size: 15px; background: var(--fond); padding: 2px 6px; border-radius: 4px; }
+.essai .note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--gris); }
+.tarifs { width: 100%; max-width: 760px; border-collapse: collapse; font-size: 17px; }
+.tarifs td { padding: 14px 0; border-bottom: 1px solid var(--trait); vertical-align: top; }
+.tarifs td:last-child { text-align: right; font-family: var(--f-mono); font-size: 15px; color: var(--accent); white-space: nowrap; padding-left: 16px; }
+.tarifs small { display: block; color: var(--gris); font-size: 14px; margin-top: 2px; }
+ul.regles { margin: 0; padding-left: 20px; max-width: 760px; display: flex; flex-direction: column; gap: 8px; color: var(--doux); font-size: 16px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -102,6 +115,7 @@ footer .wrap { padding-top: 32px; padding-bottom: 32px; font-family: var(--f-mon
       <a href="#chiffrage">Chiffrage</a>
       <a href="#autocad">AutoCAD</a>
       <a href="#retroplanning">Rétro-planning</a>
+      <a href="#tarifs">Tarifs</a>
     </nav>
   </div>
 </header>
@@ -439,6 +453,44 @@ footer .wrap { padding-top: 32px; padding-bottom: 32px; font-family: var(--f-mon
         </div>
       </div>
     </div>
+
+    <div class="essai" id="essayer">
+      <p class="eyebrow ac">À ESSAYER EN DIRECT · 5 MINUTES</p>
+      <h3>Testez le rétro-planning, sur téléphone ou ordinateur.</h3>
+      <ol>
+        <li>Ouvrez la démo avec le bouton ci-dessous. Rien à installer.</li>
+        <li>Dans la case en haut, écrivez : <code>Nouvel AO Collège Exemple, remise le 18/12 à 12h</code>. Toutes les pièces et leurs dates sont calculées à rebours. Cliquez sur <b>Créer</b>.</li>
+        <li>Écrivez ensuite comme vous parleriez : <code>DPGF envoyée</code> ou <code>devis pas reçu, je relance jeudi</code>. L'outil comprend, confirme en nommant la pièce, et propose <b>Annuler</b>.</li>
+        <li><b>Voir ma liste</b> : la liste du jour, à cocher, telle qu'elle arrive chaque matin sur le téléphone.</li>
+      </ol>
+      <a class="btn plein" href="https://n8n-jatw.srv2231146.hstgr.cloud/webhook/retro-planning?t=q89J93fqeQX9TmSg" target="_blank" rel="noopener">Ouvrir la démo</a>
+      <p class="note">Démo de test : les pièces (go / no go, visite, devis, fiches, DPGF, mémoire, relecture) et les délais sont des exemples. Dans la version installée chez vous, tout suit votre façon de travailler, y compris la manière de recevoir le rappel du matin (téléphone, Teams, mail).</p>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section id="tarifs" class="bloc">
+  <div class="wrap">
+    <div class="tete">
+      <p class="eyebrow">TARIFS · MISE EN PLACE</p>
+      <h2>Un prix de base par outil, puis les options dont vous avez besoin.</h2>
+    </div>
+    <table class="tarifs">
+      <tr><td>Suivi des PV et tri des mails, version entreprise</td><td>2 999 €</td></tr>
+      <tr><td>Suivi des PV et tri des mails, version indépendant<small>Version allégée</small></td><td>1 999 €</td></tr>
+      <tr><td>Rétro-planning des appels d'offres</td><td>à partir de 999 €</td></tr>
+      <tr><td>Pré-chiffrage</td><td>à partir de 999 €</td></tr>
+      <tr><td>Chiffrage complet<small>Nécessite votre grille de prix</small></td><td>sur devis</td></tr>
+      <tr><td>AutoCAD, carnet de menuiseries<small>Sur devis après étude de vos plans</small></td><td>à partir de 999 €</td></tr>
+    </table>
+    <ul class="regles">
+      <li>Chaque outil a une version de base. Les options se chiffrent à côté, selon votre besoin.</li>
+      <li>Hébergement, IA et maintenance sont comptés à part, et toujours affichés séparément.</li>
+      <li>Paiement possible en 3 ou 4 fois. Remise si plusieurs outils sont pris ensemble.</li>
+      <li>Le prix exact se fixe une fois le besoin précisé, avec quelques questions sur votre façon de travailler.</li>
+      <li>Micro-entreprise : TVA non applicable.</li>
+    </ul>
   </div>
 </section>
 
