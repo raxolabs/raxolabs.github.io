@@ -137,6 +137,11 @@ h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; }
   .hero-txt > *, .sommaire li { animation: none; }
   .btn, .sommaire a, nav a::after { transition: none; }
 }
+.questions { max-width: 760px; display: flex; flex-direction: column; gap: 16px; padding-top: 8px; }
+.questions h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.questions ol { margin: 0; padding: 0; list-style: none; counter-reset: q; border-top: 1px solid var(--trait); }
+.questions li { counter-increment: q; display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--trait); font-size: 17px; line-height: 1.5; color: var(--doux); }
+.questions li::before { content: counter(q, decimal-leading-zero); font-family: var(--f-mono); font-size: 13px; color: var(--accent); padding-top: 4px; }
 </style>
 </head>
 <body>
@@ -534,6 +539,19 @@ h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; }
       <a class="btn plein" href="https://n8n-jatw.srv2231146.hstgr.cloud/webhook/retro-planning?t=q89J93fqeQX9TmSg" target="_blank" rel="noopener">Ouvrir la démo</a>
       <p class="note">Démo de test : les pièces (go / no go, visite, devis, fiches, DPGF, mémoire, relecture) et les délais sont des exemples.<br>Dans la version installée chez vous, <strong class="cle">tout suit votre façon de travailler</strong>, y compris la manière de recevoir le rappel du matin (téléphone, Teams, mail).</p>
     </div>
+
+    <div class="questions">
+      <p class="eyebrow ac">À voir ensemble pendant la réunion</p>
+      <h3>Six questions pour régler le rétro-planning chez vous.</h3>
+      <ol>
+        <li>Comment suivez-vous les dates limites des AO aujourd'hui ? Il y en a déjà eu de ratés ?</li>
+        <li>Quelles étapes avant la remise, et combien de jours avant (visite, questions, devis…) ?</li>
+        <li>Pour la personne qui prépare les pièces : lesquelles, et combien de temps prend chacune ?</li>
+        <li>Qui doit recevoir les rappels, et sur quoi : téléphone, Teams, mail ?</li>
+        <li>Les AO arrivent-ils tous dans le même dossier Dropbox ? C'est ce qui permet de les repérer automatiquement.</li>
+        <li>Un point chaque semaine sur les AO en cours et les retards vous serait utile ?</li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -564,8 +582,12 @@ h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; }
 
 <section class="bloc">
   <div class="wrap">
-    <h2>Un de ces outils vous ferait gagner du temps&nbsp;?</h2>
-    <a class="btn plein" href="mailto:raxolabs@gmail.com">raxolabs@gmail.com</a>
+    <div class="tete">
+      <p class="eyebrow ac">Après la réunion</p>
+      <h2>Quels outils intéressent qui, et dans quel ordre&nbsp;?</h2>
+      <p class="txt">Notez-le simplement pour chaque personne, même en vrac.<br>Je reviens ensuite vers chacun pour adapter l'outil à sa façon de travailler.</p>
+    </div>
+    <a class="btn plein" href="mailto:raxolabs@gmail.com?subject=Outils%20Raxolabs%20%3A%20retour%20de%20r%C3%A9union">Envoyer les réponses à raxolabs@gmail.com</a>
   </div>
 </section>
 </main>
