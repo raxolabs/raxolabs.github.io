@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raxolabs · Les workflows en animation</title>
-<meta name="description" content="Ce que fait chaque workflow Raxolabs, en quelques secondes : suivi des PV sur Gmail, pré-chiffrage, chiffrage, carnet de menuiseries depuis AutoCAD, rétro-planning des appels d'offres, avec une démo à essayer et les tarifs.">
+<meta name="description" content="Ce que fait chaque workflow Raxolabs, en quelques secondes : tri de la boîte mail, suivi des PV de chantier, pré-chiffrage, chiffrage, carnet de menuiseries depuis AutoCAD, rétro-planning des appels d'offres, avec une démo à essayer et les tarifs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -162,7 +162,8 @@ h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; }
   <div class="wrap">
     <a class="marque" href="./"><i aria-hidden="true"></i><span>Raxolabs</span></a>
     <nav aria-label="Navigation principale">
-      <a href="#mail">PV sur Gmail</a>
+      <a href="#tri">Tri des mails</a>
+      <a href="#mail">PV</a>
       <a href="#prechiffrage">Pré-chiffrage</a>
       <a href="#chiffrage">Chiffrage</a>
       <a href="#autocad">AutoCAD</a>
@@ -178,11 +179,11 @@ h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; }
     <div class="hero-txt">
       <p class="eyebrow ac">Menuiserie extérieure · BTP</p>
       <h1>Cinq outils qui font la paperasse du lot menuiserie à votre place.</h1>
-      <p class="chapo">PV de chantier, dossiers d'appel d'offres, demandes de prix, carnets, échéances.<br><strong class="cle">Vous gardez la main</strong> : les cas douteux vous sont toujours soumis.</p>
+      <p class="chapo">Mails à trier, PV de chantier, dossiers d'appel d'offres, demandes de prix, carnets, échéances.<br><strong class="cle">Vous gardez la main</strong> : les cas douteux vous sont toujours soumis.</p>
       <p class="note-hero">Les animations montrent le principe, pas le détail.<br>L'outil installé chez vous est fait sur mesure, à partir de vos documents et de vos habitudes.<br>Un détail ne colle pas à votre métier ? Dites-le-moi : vos corrections servent à construire la vraie version.</p>
     </div>
     <ol class="sommaire" aria-label="Les cinq outils">
-      <li><a href="#mail"><span class="n">01</span><span class="t">Suivi des PV<small>Gmail, récap à 7 h</small></span><span class="p">dès 1 999 €</span></a></li>
+      <li><a href="#tri"><span class="n">01</span><span class="t">Tri de la boîte mail<small>démo à essayer · suivi des PV en service</small></span><span class="p">dès 1 499 €</span></a></li>
       <li><a href="#prechiffrage"><span class="n">02</span><span class="t">Pré-chiffrage<small>le DCE compté, rapport par mail</small></span><span class="p">dès 999 €</span></a></li>
       <li><a href="#chiffrage"><span class="n">03</span><span class="t">Chiffrage<small>demande de prix, puis devis</small></span><span class="p">sur devis</span></a></li>
       <li><a href="#autocad"><span class="n">04</span><span class="t">Carnet de menuiseries<small>démo à essayer</small></span><span class="p">sur devis</span></a></li>
@@ -193,11 +194,34 @@ h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; }
 </section>
 
 
+<!-- 01 · TRI DE LA BOÎTE MAIL -->
+<section id="tri" class="bloc">
+  <div class="wrap">
+    <div class="tete">
+      <p class="eyebrow">01 — Tri de la boîte mail</p>
+      <h2>Votre boîte mail, triée chaque matin.</h2>
+      <p class="txt">Vous dites ce que vous recevez et ce qu'il faut en faire : appels d'offres, nouveaux indices de plans, offres d'usine, factures…<br>L'outil lit chaque mail, relève les informations utiles (date limite, montant, ce qui change sur le plan) et range ou transmet.<br>Les autres mails restent où ils sont.<br><strong class="cle">Chaque matin, un seul récap, et un doute vous est toujours signalé.</strong></p>
+    </div>
+    <div class="essai" id="essayer-tri">
+      <p class="eyebrow ac">À essayer en direct · 2 minutes</p>
+      <h3>Testez le tri sur une boîte d'exemple.</h3>
+      <ol>
+        <li>Ouvrez la démo avec le bouton ci-dessous.<br>Rien à installer.</li>
+        <li>Une boîte d'exemple est déjà remplie : un appel d'offres, des plans à l'indice C, une offre d'usine, une facture, une pub, un mail perso et un mail trop vague.<br>Cliquez sur <b>Trier ma boîte</b>.</li>
+        <li>Le récap du matin s'affiche : la date limite de l'appel d'offres, ce qui change sur les plans, le montant de l'offre et ce qu'elle ne chiffre pas.<br>Le mail trop vague passe en <b>À vérifier</b>, la pub et le mail perso restent dans la boîte.</li>
+        <li>Vous pouvez aussi coller le texte d'un de vos mails pour voir ce que l'outil en fait.</li>
+      </ol>
+      <a class="btn plein" href="https://n8n-jatw.srv2231146.hstgr.cloud/webhook/tri-mails?t=Tm8vQ2xK4rWp7Hd3" target="_blank" rel="noopener">Ouvrir la démo</a>
+      <p class="note">Démo de test : la démo ne range rien et n'envoie rien, elle montre seulement le récap.<br>Chaque information du récap est vérifiée mot pour mot dans le mail avant d'être affichée : l'IA propose, le contrôle décide.<br>Dans la version installée chez vous, <strong class="cle">les types de mails et ce qu'il faut en faire sont les vôtres</strong>, sur Gmail ou Outlook.</p>
+    </div>
+  </div>
+</section>
+
 <!-- 01 · SUIVI DES PV SUR GMAIL -->
 <section id="mail" class="bloc alt">
   <div class="wrap">
     <div class="tete">
-      <p class="eyebrow">01 — Suivi des PV, version Gmail</p>
+      <p class="eyebrow">En service depuis octobre 2026 — Le même moteur, sur les PV de chantier</p>
       <h2>Vos comptes-rendus de chantier, lus à votre place.</h2>
       <p class="txt">Les PV arrivent dans votre Gmail, sont repérés et rangés par chantier, puis lus par l'IA sur votre lot.<br>Les autres mails restent où ils sont.<br><strong class="cle">Chaque matin à 7 h, un seul récapitulatif.</strong></p>
     </div>
@@ -549,8 +573,8 @@ h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; }
       <p class="txt">Le prix ci-dessous couvre la mise en place de l'outil chez vous.<br>S'y ajoutent <strong class="cle">la maintenance, l'hébergement et l'IA</strong>, qui dépendent de l'outil et du volume de documents traités.</p>
     </div>
     <table class="tarifs">
-      <tr><td>Suivi des PV et tri des mails, version entreprise</td><td>2 999 €</td></tr>
-      <tr><td>Suivi des PV et tri des mails, version indépendant<small>Version allégée</small></td><td>1 999 €</td></tr>
+      <tr><td>Tri de la boîte mail<small>Vos types de mails, vos règles, récap du matin</small></td><td>à partir de 1 499 €</td></tr>
+      <tr><td>Suivi des PV de chantier<small>Lecture des PV longs, convocations, rangement par chantier</small></td><td>à partir de 1 999 €</td></tr>
       <tr><td>Rétro-planning des appels d'offres</td><td>à partir de 999 €</td></tr>
       <tr><td>Pré-chiffrage</td><td>à partir de 999 €</td></tr>
       <tr><td>Chiffrage complet<small>Nécessite votre grille de prix</small></td><td>sur devis</td></tr>
