@@ -68,6 +68,13 @@ p.txt { margin: 0; font-size: 16px; line-height: 1.6; color: var(--doux); }
 .chiffres b { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .chiffres span { font-size: 15px; color: var(--doux); }
 .lien-offre { align-self: flex-start; }
+.autres { display: flex; flex-direction: column; gap: 24px; border-top: 1px solid var(--trait); padding-top: 48px; }
+.outils { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.outil { text-decoration: none; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s; }
+.outil:hover { border-color: var(--accent); }
+.outil .n { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--accent); }
+.outil b { font-size: 18px; line-height: 1.3; color: var(--texte); }
+.outil .d { font-size: 15px; line-height: 1.5; color: var(--doux); }
 .methode-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px; }
 .methode-grille > div { display: flex; flex-direction: column; gap: 12px; }
 .methode-grille .n { font-family: var(--f-mono); font-size: 14px; color: var(--accent); }
@@ -123,7 +130,7 @@ footer details p { margin: 12px 0 0; line-height: 1.7; max-width: 70ch; }
     <a class="marque" href="#top"><i aria-hidden="true"></i><span>Raxolabs</span></a>
     <nav aria-label="Navigation principale">
       <a href="#services">Ce que je fais</a>
-      <a href="#exemple">Exemple</a>
+      <a href="#exemple">Exemples</a>
       <a href="workflows.html">Workflows</a>
       <a href="#methode">Méthode</a>
       <a href="#contact">Contact</a>
@@ -138,7 +145,7 @@ footer details p { margin: 12px 0 0; line-height: 1.7; max-width: 70ch; }
   <p class="chapo">Je cadre le problème avec vous, je conçois la solution et je la mets en route, avec des garde-fous pour qu'elle ne vous coûte jamais plus que prévu.</p>
   <div class="boutons">
     <a class="btn plein" href="#contact">Parler de votre besoin</a>
-    <a class="btn vide" href="#exemple">Voir un exemple concret</a>
+    <a class="btn vide" href="workflows.html">Voir les workflows en action</a>
   </div>
 </section>
 
@@ -171,7 +178,7 @@ footer details p { margin: 12px 0 0; line-height: 1.7; max-width: 70ch; }
 <section id="exemple" class="bloc alt">
   <div class="wrap">
     <div class="tete">
-      <p class="eyebrow">02 · UN EXEMPLE CONCRET</p>
+      <p class="eyebrow">02 · EXEMPLES CONCRETS</p>
       <h2>Le suivi des comptes-rendus de chantier, sans ouvrir un seul PDF.</h2>
     </div>
     <div class="avap">
@@ -269,7 +276,20 @@ footer details p { margin: 12px 0 0; line-height: 1.7; max-width: 70ch; }
       <div><b>7 h</b><span>chaque matin, le récap est dans la boîte mail</span></div>
     </div>
     <a class="btn vide lien-offre" href="https://raxolabs.github.io/offres/pv-chantier/">Voir l'offre détaillée et les tarifs</a>
-    <a class="btn vide lien-offre" href="workflows.html">Voir les autres workflows en animation</a>
+    <div class="autres">
+      <div class="tete">
+        <p class="eyebrow ac">ET D'AUTRES OUTILS, EN ANIMATION</p>
+        <h3>La même logique, sur le reste de la paperasse.</h3>
+      </div>
+      <div class="outils">
+        <a class="outil" href="workflows.html#tri"><span class="n">TRI DES MAILS · DÉMO</span><b>Votre boîte mail, triée chaque matin.</b><span class="d">Appels d'offres, indices de plans, offres d'usine, factures : lus, rangés ou transmis.</span></a>
+        <a class="outil" href="workflows.html#prechiffrage"><span class="n">PRÉ-CHIFFRAGE</span><b>Le DCE déposé, les menuiseries comptées.</b><span class="d">Les plans comptés étage par étage, rattachés au CCTP et à la DPGF.</span></a>
+        <a class="outil" href="workflows.html#chiffrage"><span class="n">CHIFFRAGE</span><b>La demande de prix à l'usine, puis le devis.</b><span class="d">Les prix de l'usine relus, les écarts signalés, le devis validé par vous.</span></a>
+        <a class="outil" href="workflows.html#autocad"><span class="n">CARNET · DÉMO</span><b>La liste des fenêtres devient le carnet.</b><span class="d">Cotes calculées, une fiche par détail, incohérences signalées.</span></a>
+        <a class="outil" href="workflows.html#retroplanning"><span class="n">RÉTRO-PLANNING · DÉMO</span><b>La date limite trouvée, le planning à rebours.</b><span class="d">Les étapes de l'appel d'offres dans votre agenda, avec un rappel.</span></a>
+      </div>
+      <a class="btn vide lien-offre" href="workflows.html">Voir tous les workflows en animation</a>
+    </div>
   </div>
 </section>
 
